@@ -4,7 +4,7 @@
 exports, API metadata, transport lists, customizing and output configuration — and get findings that
 point to the exact file, line and SHA-256 before the change reaches production.
 
-**Live:** [erppreflight.com](https://erppreflight.com) · [Engine catalog](https://erppreflight.com/en/docs/engines) · [Documentation](https://erppreflight.com/en/docs)
+**Live:** [erppreflight.com](https://erppreflight.com/en) · [Free Bulk Clean Core Checker](https://erppreflight.com/en/tools/clean-core-lookup#bulk-check) · [Sample Audit Report](https://api.erppreflight.com/api/v1/public/tools/sample-report?locale=en) · [Engine catalog](https://erppreflight.com/en/docs/engines)
 
 > This repository is a public **showcase**: idea, architecture, structure and selected code excerpts.
 > The product source code is private.
@@ -25,14 +25,14 @@ SAP system.
    (`VERIFIED`, `RULE_DERIVED`, `INFERRED`).
 4. **Export reports** (PDF, XLSX, CSV, JSON, HTML) or use the findings as a release gate in CI.
 
-## 19 analysis engines
+## 21 analysis engines
 
 | Area | Engines |
 |---|---|
 | Clean Core & extensibility | Clean Core Object Guard · Extension Impact Guard · Custom Field Flow Doctor · Software Collection Dependency Guard · SAP Gap Radar |
-| Migration to S/4HANA Cloud | ECC2Cloud Navigator · SPRO2Cloud · Safe Decommission Preflight |
+| Migration to S/4HANA Cloud | ECC2Cloud Navigator · SPRO2Cloud · Migration Template Intelligence · Safe Decommission Preflight |
 | Integration & APIs | API Change Guard · Change Pointer Coverage Auditor |
-| Transports & operations | Transport Dependency Analyzer · System Refresh Delta Guard · Workflow Stuck Explainer · MFS BlackBox · Fiori 403 Root-Cause Doctor · IAM Cost Optimizer |
+| Transports & operations | Transport Dependency Analyzer · System Refresh Delta Guard · Workflow Stuck Explainer · SAP Log Causal Analyzer · MFS BlackBox · Fiori 403 Root-Cause Doctor · IAM Cost Optimizer |
 | Output & configuration | OPD Guard · FormDoctor · Account Determination Preflight |
 
 Input contracts and finding codes of every engine are published in the
@@ -51,14 +51,14 @@ flowchart LR
   A --> S3[(MinIO<br/>artifact storage)]
   A --> AV[ClamAV<br/>upload scanning]
   A --> Q[(Redis · BullMQ)]
-  Q --> P[Python analysis service<br/>FastAPI · 19 engines]
+  Q --> P[Python analysis service<br/>FastAPI · 21 engines]
 ```
 
 | Part | Technology | Role |
 |---|---|---|
 | Web app | Next.js 15, React 19, TypeScript | App UI and public site (EN/DE) |
 | API | NestJS 11, TypeScript | Auth, tenancy, uploads, findings, reports, audit trail, billing, SSO, webhooks |
-| Analysis service | Python, FastAPI | Parsers (ABAP tokenizer, abapGit, safe XML/ZIP) and the 19 rule engines |
+| Analysis service | Python, FastAPI | Parsers (ABAP tokenizer, abapGit, safe XML/ZIP) and the 21 rule engines |
 | Data | PostgreSQL 16 (+ pgvector), Redis/BullMQ, MinIO | Tenant data with row-level security, job queue, artifact storage |
 | Delivery | Docker, Turborepo/pnpm, GitHub Actions | Monorepo build, container images, CI |
 
@@ -86,10 +86,16 @@ Details — monorepo structure, request flow, security model and engineering pra
 
 ![Clean Core Object Guard – engine documentation](docs/images/engine-clean-core.png)
 
+## Open-source tooling & free resources
+
+- **[sap-clean-core-action](https://github.com/enwecklerpro/sap-clean-core-action)** — zero-setup MIT GitHub Action (uses: enwecklerpro/sap-clean-core-action@v1) for ABAP / bapGit Pull Request Clean Core checks.
+- **[sap-s4hana-clean-core-cheatsheet](https://github.com/enwecklerpro/sap-s4hana-clean-core-cheatsheet)** — data-verified reference of 45 classic SAP tables, BAPIs & classes mapped to official ABAP Cloud successors with live SVG badges.
+- **[Bulk Clean Core Checker](https://erppreflight.com/en/tools/clean-core-lookup#bulk-check)** — check up to 50 SAP objects free against the official SAP Cloudification Repository.
+- **[Sample Preflight Audit Report](https://api.erppreflight.com/api/v1/public/tools/sample-report?locale=en)** — interactive HTML/PDF audit example with file/line SHA-256 evidence.
+
 ## Status
 
-Active development. The public site at [erppreflight.com](https://erppreflight.com) is live; the product is
-being verified on the production deployment.
+Live in production at [erppreflight.com](https://erppreflight.com/en) with all 21 deterministic analysis engines, weekly SAP Cloudification Repository sync, and a 14-day Professional trial (no credit card required).
 
 ## Author
 
